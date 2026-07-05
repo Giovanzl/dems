@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPACEBAR · Checkout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+    <!-- ===== TOAST ===== -->
+    <div id="globalToast" class="toast-custom">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Added to cart!</span>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+   <nav class="navbar navbar-expand-lg navbar-custom sticky-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <!-- CIRCULAR LOGO -->
+            <div class="logo-wrapper">
+                <img 
+                    src="assets/spacebarlogo.png" 
+                    alt="SPACEBAR Resort Logo" 
+                    onerror="this.style.display='none'; this.parentElement.style.display='none'; this.closest('.navbar-brand').querySelector('.logo-fallback').style.display='inline-block';"
+                />
+            </div>
+            <!-- FALLBACK TEXT (shows if image fails) -->
+            <span class="logo-fallback"> <span> </span></span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+                <li class="nav-item"><a class="nav-link" href="cart.html"><i class="fas fa-shopping-bag"></i> Cart</a></li>
+                <li class="nav-item"><a class="nav-link" href="checkout.html"><i class="fas fa-receipt"></i> Checkout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- ===== CHECKOUT CONTENT ===== -->
+    <section class="py-5 bg-sand">
+        <div class="container">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <a href="cart.html" class="btn btn-outline-premium" style="padding: 8px 20px;">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Cart
+                </a>
+                <h2 class="section-title display-5 mb-0">Checkout</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="card-glass p-4">
+                        <h5 class="font-serif fw-bold text-ocean">Order Details</h5>
+                        <!-- ROOM NUMBER – NOW EDITABLE -->
+                        <div class="mb-3">
+                            <label class="fw-semibold small text-muted">Room Number</label>
+                            <input 
+                                type="text" 
+                                class="form-control rounded-4" 
+                                placeholder="Enter your room number (e.g., Room 101)"
+                                value="Room 101" 
+                            />
+                        </div>
+                        <div class="mb-3">
+                            <label class="fw-semibold small text-muted">Special Request</label>
+                            <textarea class="form-control rounded-4" rows="3" placeholder="Any additional requests?"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="fw-semibold small text-muted">Payment Method</label>
+                            <select class="form-select rounded-4">
+                                <option>Pay Upon Delivery</option>
+                                <option>Charge to Room</option>
+                            
+                            </select>
+                        </div>
+                        <button class="btn btn-premium w-100" id="placeOrderBtn">
+                            <i class="fas fa-check-circle me-2"></i> Place Order
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="checkout-summary" id="checkoutSummary">
+                        <h5 class="font-serif fw-bold text-ocean">Order Summary</h5>
+                        <div class="summary-row"><span>Items</span><span id="checkoutItems">0</span></div>
+                        <div class="summary-row"><span>Subtotal</span><span id="checkoutSubtotal">₱0</span></div>
+                        <div class="summary-row"><span>Estimated Preparation</span><span id="checkoutTime">0 min</span></div>
+                        <div class="summary-row"><span>Total</span><span id="checkoutTotal">₱0</span></div>
+                    </div>
+                    <div id="orderSuccess" class="mt-4 p-4 bg-white rounded-4 text-center d-none">
+                        <i class="fas fa-check-circle text-tropical fa-4x mb-3" style="color:var(--tropical);"></i>
+                        <h4 class="font-serif fw-bold text-ocean">Order Placed!</h4>
+                        <p class="text-muted">Thank you. Your order will be prepared shortly.</p>
+                        <a href="index.html" class="btn btn-outline-premium mt-2">Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="footer-logo">SPACEBAR<span>.</span></div>
+                    <p class="mt-3" style="opacity:0.7; max-width:260px;">Luxury dining, delivered to your room. Experience the taste of paradise.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="checkout.html">Checkout</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="menu.html?cat=breakfast">Breakfast</a></li>
+                        <li><a href="menu.html?cat=lunch">Lunch</a></li>
+                        <li><a href="menu.html?cat=dinner">Dinner</a></li>
+                        <li><a href="menu.html?cat=desserts">Desserts</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-pin me-2" style="opacity:0.6;"></i> SPACEBAR Resort, Boracay</li>
+                        <li><i class="fas fa-phone me-2" style="opacity:0.6;"></i> +63 912 345 6789</li>
+                        <li><i class="fas fa-envelope me-2" style="opacity:0.6;"></i> dining@spacebar.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4" style="border-color:rgba(255,255,255,0.08);" />
+            <div class="text-center small" style="opacity:0.5;">&copy; 2026 SPACEBAR Resort. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING CART ===== -->
+    <button class="floating-cart" id="floatingCart" aria-label="Open cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge-cart" id="cartBadge">0</span>
+    </button>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <button class="back-top" id="backTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update summary on load
+            if (window.updateCheckoutSummaryUI) {
+                window.updateCheckoutSummaryUI();
+            }
+
+            const placeBtn = document.getElementById('placeOrderBtn');
+            if (placeBtn) {
+                placeBtn.addEventListener('click', function() {
+                    const cart = window.loadCart ? window.loadCart() : [];
+                    if (cart.length === 0) {
+                        window.showToast('Your cart is empty!', 'fa-exclamation-circle');
+                        return;
+                    }
+                    // Show success
+                    document.getElementById('checkoutSummary').style.display = 'none';
+                    document.getElementById('orderSuccess').classList.remove('d-none');
+                    window.showToast('Order placed successfully! 🎉', 'fa-check-circle');
+                    // Clear cart
+                    localStorage.removeItem('spacebar_cart');
+                    window.updateCartBadge(0);
+                    // Update summary to 0
+                    if (window.updateCheckoutSummaryUI) {
+                        window.updateCheckoutSummaryUI();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

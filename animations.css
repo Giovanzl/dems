@@ -1,0 +1,169 @@
+/* ================================================================
+   FILE: animations.css
+   PURPOSE: GPU-accelerated, smooth animations (60fps)
+   NOTE: NO 3D tilt effects – everything stays still on mouse move
+   ================================================================ */
+
+/* ---------- GPU Acceleration ---------- */
+.gpu {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* ---------- Fade Up ---------- */
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUpSmooth 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
+}
+@keyframes fadeUpSmooth {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.fade-up-d1 { animation-delay: 0.06s; }
+.fade-up-d2 { animation-delay: 0.12s; }
+.fade-up-d3 { animation-delay: 0.18s; }
+.fade-up-d4 { animation-delay: 0.24s; }
+.fade-up-d5 { animation-delay: 0.30s; }
+.fade-up-d6 { animation-delay: 0.36s; }
+.fade-up-d7 { animation-delay: 0.42s; }
+.fade-up-d8 { animation-delay: 0.48s; }
+
+/* ---------- Scale In ---------- */
+.scale-in {
+    opacity: 0;
+    transform: scale(0.92);
+    animation: scaleInSmooth 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
+}
+@keyframes scaleInSmooth {
+    0% { opacity: 0; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Slide ---------- */
+.slide-left, .slide-right {
+    opacity: 0;
+    animation: slideSmooth 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
+}
+.slide-left { transform: translateX(-40px); }
+.slide-right { transform: translateX(40px); }
+@keyframes slideSmooth {
+    0% { opacity: 0; }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------- CSS Particles ---------- */
+.particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    animation: floatParticle linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+@keyframes floatParticle {
+    0% { transform: translateY(0) scale(1); opacity: 0.1; }
+    50% { opacity: 0.4; }
+    100% { transform: translateY(-110vh) scale(0.3); opacity: 0; }
+}
+
+/* ---------- Glow Pulse ---------- */
+.glow-pulse {
+    animation: glowPulse 3s ease-in-out infinite;
+    will-change: box-shadow;
+}
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 140, 66, 0.2); }
+    50% { box-shadow: 0 0 40px rgba(255, 140, 66, 0.4); }
+}
+
+/* ---------- Floating Icon ---------- */
+.float-anim {
+    animation: floatSmooth 4s ease-in-out infinite;
+    will-change: transform;
+}
+@keyframes floatSmooth {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+.float-delay-1 { animation-delay: 0.5s; }
+.float-delay-2 { animation-delay: 1s; }
+.float-delay-3 { animation-delay: 1.5s; }
+
+/* ---------- Ripple ---------- */
+@keyframes rippleAnim {
+    0% { transform: scale(0); opacity: 0.6; }
+    100% { transform: scale(4); opacity: 0; }
+}
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    animation: rippleAnim 0.7s cubic-bezier(0, 0, 0.2, 1) forwards;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+/* ---------- Skeleton Shimmer ---------- */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.skeleton {
+    background: linear-gradient(90deg, #f0ede8 25%, #e8e3da 50%, #f0ede8 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+    will-change: background-position;
+}
+
+/* ---------- Spinner ---------- */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.spinner-sm {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.15);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+    will-change: transform;
+}
+
+/* ---------- Scroll Reveal ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- Card Lift ---------- */
+.card-lift {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+.card-lift:hover {
+    transform: translateY(-8px);
+}

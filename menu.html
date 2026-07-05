@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPACEBAR · Menu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+    <!-- ===== TOAST ===== -->
+    <div id="globalToast" class="toast-custom">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Added to cart!</span>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+   <nav class="navbar navbar-expand-lg navbar-custom sticky-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <!-- CIRCULAR LOGO -->
+            <div class="logo-wrapper">
+                <img 
+                    src="assets/spacebarlogo.png" 
+                    alt="SPACEBAR Resort Logo" 
+                    onerror="this.style.display='none'; this.parentElement.style.display='none'; this.closest('.navbar-brand').querySelector('.logo-fallback').style.display='inline-block';"
+                />
+            </div>
+            <!-- FALLBACK TEXT (shows if image fails) -->
+            <span class="logo-fallback"> <span> </span></span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+                <li class="nav-item"><a class="nav-link" href="cart.html"><i class="fas fa-shopping-bag"></i> Cart</a></li>
+                <li class="nav-item"><a class="nav-link" href="checkout.html"><i class="fas fa-receipt"></i> Checkout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- ===== MENU CONTENT ===== -->
+    <section class="py-4 bg-sand">
+        <div class="container">
+            <div class="row align-items-center mb-4">
+                <div class="col-md-6">
+                    <h2 class="section-title display-5">Our Menu</h2>
+                    <p class="section-subtitle">Explore our curated selection of resort favourites.</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for dishes..." id="menuSearch" />
+                        <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category filters -->
+            <div class="d-flex flex-wrap gap-2 mb-4 overflow-auto" style="padding-bottom:8px;" id="categoryFilters">
+                <span class="category-pill active" data-cat="all"><i class="fas fa-th"></i> All</span>
+                <span class="category-pill" data-cat="breakfast"><i class="fas fa-mug-saucer"></i> Breakfast</span>
+                <span class="category-pill" data-cat="lunch"><i class="fas fa-bowl-food"></i> Lunch</span>
+                <span class="category-pill" data-cat="dinner"><i class="fas fa-utensils"></i> Dinner</span>
+                <span class="category-pill" data-cat="snacks"><i class="fas fa-burger"></i> Snacks</span>
+                <span class="category-pill" data-cat="desserts"><i class="fas fa-cake"></i> Desserts</span>
+                <span class="category-pill" data-cat="coffee"><i class="fas fa-mug-hot"></i> Coffee</span>
+                <span class="category-pill" data-cat="milktea"><i class="fas fa-glass-whiskey"></i> Milk Tea</span>
+                <span class="category-pill" data-cat="softdrinks"><i class="fas fa-wine-bottle"></i> Soft Drinks</span>
+                <span class="category-pill" data-cat="alcohol"><i class="fas fa-wine-glass"></i> Alcohol</span>
+                <span class="category-pill" data-cat="seafood"><i class="fas fa-fish"></i> Seafood</span>
+                <span class="category-pill" data-cat="kids"><i class="fas fa-child"></i> Kids Meals</span>
+            </div>
+
+            <!-- Food grid -->
+            <div class="row g-4" id="menuGrid"></div>
+
+            <!-- Loading skeleton -->
+            <div id="skeletonLoader" class="row g-4">
+                <div class="col-sm-6 col-lg-3"><div class="skeleton skeleton-img" style="height:190px;"></div><div class="skeleton skeleton-text w-75 mt-2"></div><div class="skeleton skeleton-text w-50"></div></div>
+                <div class="col-sm-6 col-lg-3"><div class="skeleton skeleton-img" style="height:190px;"></div><div class="skeleton skeleton-text w-75 mt-2"></div><div class="skeleton skeleton-text w-50"></div></div>
+                <div class="col-sm-6 col-lg-3"><div class="skeleton skeleton-img" style="height:190px;"></div><div class="skeleton skeleton-text w-75 mt-2"></div><div class="skeleton skeleton-text w-50"></div></div>
+                <div class="col-sm-6 col-lg-3"><div class="skeleton skeleton-img" style="height:190px;"></div><div class="skeleton skeleton-text w-75 mt-2"></div><div class="skeleton skeleton-text w-50"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="footer-logo">SPACEBAR<span>.</span></div>
+                    <p class="mt-3" style="opacity:0.7; max-width:260px;">Luxury dining, delivered to your room. Experience the taste of paradise.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="checkout.html">Checkout</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="menu.html?cat=breakfast">Breakfast</a></li>
+                        <li><a href="menu.html?cat=lunch">Lunch</a></li>
+                        <li><a href="menu.html?cat=dinner">Dinner</a></li>
+                        <li><a href="menu.html?cat=desserts">Desserts</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-pin me-2" style="opacity:0.6;"></i> SPACEBAR Resort, Boracay</li>
+                        <li><i class="fas fa-phone me-2" style="opacity:0.6;"></i> +63 912 345 6789</li>
+                        <li><i class="fas fa-envelope me-2" style="opacity:0.6;"></i> dining@spacebar.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4" style="border-color:rgba(255,255,255,0.08);" />
+            <div class="text-center small" style="opacity:0.5;">&copy; 2026 SPACEBAR Resort. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING CART ===== -->
+    <button class="floating-cart" id="floatingCart" aria-label="Open cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge-cart" id="cartBadge">0</span>
+    </button>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <button class="back-top" id="backTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ===== FOOD DETAIL MODAL ===== -->
+    <div class="modal fade modal-premium" id="foodDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title font-serif fw-bold text-ocean" id="modalFoodName">Food Name</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalFoodImg" src="https://picsum.photos/seed/food/800/400" alt="Food" class="modal-img mb-3" />
+                    <p id="modalFoodDesc" class="text-muted">Description goes here.</p>
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+                        <span class="badge-premium"><i class="fas fa-tag me-1"></i> <span id="modalFoodPrice">₱0</span></span>
+                        <span class="badge bg-light text-dark"><i class="far fa-clock me-1"></i> <span id="modalFoodTime">0</span> min</span>
+                        <span class="badge bg-success text-white" id="modalFoodAvail">Available</span>
+                    </div>
+                    <div>
+                        <label class="fw-semibold small text-muted">Ingredients</label>
+                        <p id="modalFoodIngredients" class="small">Fresh ingredients, prepared daily.</p>
+                    </div>
+                    <div class="mt-3">
+                        <label class="fw-semibold small text-muted">Quantity</label>
+                        <div class="d-flex align-items-center gap-3 mt-1">
+                            <button class="qty-btn qty-minus"><i class="fas fa-minus"></i></button>
+                            <span class="qty-value">1</span>
+                            <button class="qty-btn qty-plus"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <label for="specialInstructions" class="fw-semibold small text-muted">Special Instructions</label>
+                        <textarea id="specialInstructions" class="form-control rounded-4" rows="2" placeholder="Any dietary requests, allergies, or notes..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-premium w-100 modal-add-btn" data-name="Modal Item" data-bs-dismiss="modal">
+                        <i class="fas fa-plus-circle me-2"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>
